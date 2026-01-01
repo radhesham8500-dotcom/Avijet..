@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AVIJET</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a1d29 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at top left, rgba(0, 255, 136, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(0, 212, 255, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .login-container {
+            background: rgba(26, 29, 41, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+            position: relative;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            backdrop-filter: blur(20px);
+        }
+
+        .login-left {
+            flex: 1;
+            background: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+            padding: 60px 40px;
+            color: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-left::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .login-left .plane-icon {
+            font-size: 100px;
+            margin-bottom: 30px;
+            animation: planeFloat 3s ease-in-out infinite;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+        }
+
+        @keyframes planeFloat {
+            0%, 100% { 
+                transform: translateY(0) rotate(-10deg);
+            }
+            50% { 
+                transform: translateY(-20px) rotate(-5deg);
+            }
+        }
+
+        .login-left h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            font-weight: 900;
+            font-family: 'Orbitron', monospace;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            letter-spacing: 3px;
+        }
+
+        .login-left p {
+            font-size: 16px;
+            opacity: 0.9;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        .login-right {
+            flex: 1;
+            padding: 60px 40px;
+            background: rgba(15, 17, 24, 0.8);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-header h2 {
+            font-size: 32px;
+            color: #fff;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .login-header p {
+            color: #a4a8b5;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #00ff88;
+            font-size: 16px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s;
+            background: rgba(15, 17, 24, 0.9);
+            color: #fff;
+        }
+
+        .form-control::placeholder {
+            color: #666;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+            background: rgba(15, 17, 24, 1);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #a4a8b5;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #00ff88;
+        }
+
+        .forgot-password {
+            color: #00ff88;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+            color: #00d4ff;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-login::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-login:active::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .btn-login:hover {
+            background: linear-gradient(135deg, #00d4ff 0%, #00ff88 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 255, 136, 0.5);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .divider span {
+            background: rgba(15, 17, 24, 0.8);
+            padding: 0 15px;
+            color: #a4a8b5;
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-login {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid rgba(0, 255, 136, 0.3);
+            border-radius: 10px;
+            background: rgba(15, 17, 24, 0.9);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .social-btn:hover {
+            border-color: #00ff88;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .social-btn i {
+            font-size: 20px;
+        }
+
+        .google { color: #DB4437; }
+        .facebook { color: #4267B2; }
+
+        .signup-link {
+            text-align: center;
+            color: #a4a8b5;
+            font-size: 14px;
+        }
+
+        .signup-link a {
+            color: #00ff88;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+            color: #00d4ff;
+        }
+
+        /* Thank You Message Styles */
+        .thank-you-container {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .thank-you-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #00ff88, #00d4ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            animation: scaleIn 0.5s ease-out;
+            box-shadow: 0 10px 40px rgba(0, 255, 136, 0.5);
+        }
+
+        @keyframes scaleIn {
+            0% {
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .success-icon i {
+            font-size: 50px;
+            color: #000;
+        }
+
+        .thank-you-container h2 {
+            font-size: 36px;
+            color: #fff;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .thank-you-container p {
+            font-size: 18px;
+            color: #a4a8b5;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .user-info {
+            background: rgba(0, 255, 136, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .user-info p {
+            margin: 10px 0;
+            font-size: 16px;
+            color: #fff;
+        }
+
+        .user-info strong {
+            color: #00ff88;
+        }
+
+        .btn-home {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+            color: #000;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 800;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-home:hover {
+            background: linear-gradient(135deg, #00d4ff 0%, #00ff88 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 255, 136, 0.5);
+        }
+
+        .error-message {
+            background: rgba(255, 51, 102, 0.2);
+            color: #ff3366;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 14px;
+            border-left: 4px solid #ff3366;
+        }
+
+        .error-message.active {
+            display: block;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+            }
+
+            .login-left {
+                padding: 40px 20px;
+            }
+
+            .login-left h1 {
+                font-size: 32px;
+            }
+
+            .login-left .plane-icon {
+                font-size: 70px;
+            }
+
+            .login-right {
+                padding: 40px 20px;
+            }
+
+            .social-login {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <!-- Left Side -->
+        <div class="login-left">
+            <div class="plane-icon">✈️</div>
+            <h1>AVIJET</h1>
+            <p>Welcome back! Login to experience the thrill of high-flying multipliers and win big!</p>
+        </div>
+
+        <!-- Right Side - Login Form -->
+        <div class="login-right" id="loginForm">
+            <div class="login-header">
+                <h2>Welcome Back!</h2>
+                <p>Please login to your account</p>
+            </div>
+
+            <div class="error-message" id="errorMessage">
+                Please fill in all fields correctly
+            </div>
+
+            <form id="loginFormElement" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            class="form-control" 
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            class="form-control" 
+                            placeholder="Enter your password"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+
+            <div class="divider">
+                <span>OR</span>
+            </div>
+
+            <div class="social-login">
+                <button class="social-btn" onclick="socialLogin('Google')">
+                    <i class="fab fa-google google"></i>
+                    <span>Google</span>
+                </button>
+                <button class="social-btn" onclick="socialLogin('Facebook')">
+                    <i class="fab fa-facebook facebook"></i>
+                    <span>Facebook</span>
+                </button>
+            </div>
+
+            <div class="signup-link">
+                Don't have an account? <a href="#">Sign Up</a>
+            </div>
+        </div>
+
+        <!-- Thank You Message (Hidden Initially) -->
+        <div class="login-right thank-you-container" id="thankYouMessage">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2>Welcome Aboard! ✈️</h2>
+            <p>You have successfully logged in to AVIJET</p>
+            
+            <div class="user-info">
+                <p><strong>Email:</strong> <span id="userEmail"></span></p>
+                <p><strong>Login Time:</strong> <span id="loginTime"></span></p>
+                <p><strong>Starting Balance:</strong> <span style="color: #00ff88; font-weight: 800;">$1,000.00</span></p>
+            </div>
+
+            <p>Get ready to experience high-flying multipliers and massive wins!</p>
+            
+            <a href="avijet.html" class="btn-home">
+                <i class="fas fa-play"></i> Start Playing
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Basic validation
+            if (!email || !password) {
+                errorMessage.classList.add('active');
+                setTimeout(() => {
+                    errorMessage.classList.remove('active');
+                }, 3000);
+                return false;
+            }
+
+            // Simulate login success
+            showThankYouMessage(email);
+            return false;
+        }
+
+        function showThankYouMessage(email) {
+            const loginForm = document.getElementById('loginForm');
+            const thankYouMessage = document.getElementById('thankYouMessage');
+            const userEmail = document.getElementById('userEmail');
+            const loginTime = document.getElementById('loginTime');
+
+            // Hide login form
+            loginForm.style.display = 'none';
+
+            // Show thank you message
+            thankYouMessage.classList.add('active');
+
+            // Set user info
+            userEmail.textContent = email;
+            
+            // Set current time
+            const now = new Date();
+            const timeString = now.toLocaleString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            loginTime.textContent = timeString;
+
+            // Optional: Auto redirect after 3 seconds
+            setTimeout(() => {
+                window.location.href = 'avijet.html';
+            }, 3000);
+        }
+
+        function socialLogin(platform) {
+            // Simulate social login
+            const email = `user@${platform.toLowerCase()}.com`;
+            showThankYouMessage(email);
+        }
+    </script>
+</body>
+</html>
